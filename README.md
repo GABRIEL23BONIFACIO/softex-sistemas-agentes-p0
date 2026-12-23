@@ -46,15 +46,32 @@ Extrair dados estruturados (número do pedido, cliente, transportadora, nível d
    ```
    *(Digite a mensagem desejada ou pressione **Enter** para rodar com o exemplo embutido).*
 
-## Exemplo de Execução
+## Testes Realizados (Sucesso e Falha)
 
-**Entrada:**
-> "Bom dia pessoal, o motorista da TransRápido já encostou na doca 2 pra carregar o pedido 45892 da AgroSul. Precisamos liberar a nota fiscal urgente antes do almoço senão perde a janela de entrega!"
+### 1. Cenário de Sucesso (Entrada Válida)
+- **Entrada:** *"Bom dia pessoal, o motorista da TransRápido já encostou na doca 2 pra carregar o pedido 45892 da AgroSul. Precisamos liberar a nota fiscal urgente antes do almoço senão perde a janela de entrega!"*
+- **Resultado Obtido:**
+  - **Número do Pedido / NF:** 45892
+  - **Cliente / Destinatário:** AgroSul
+  - **Transportadora / Veículo:** TransRápido (doca 2)
+  - **Nível de Urgência:** Alta — Risco de perder janela.
+  - **Resumo da ação necessária:** Emitir e liberar a nota fiscal urgentemente antes do almoço.
 
-**Saída Gerada:**
-- **Número do Pedido / NF:** 45892
-- **Cliente / Destinatário:** AgroSul
-- **Transportadora / Veículo:** TransRápido (doca 2)
-- **Nível de Urgência:** Alta — Risco de perder janela.
-- **Resumo da ação necessária:** Emitir e liberar a nota fiscal urgentemente antes do almoço.
-# softex-sistemas-agentes-p0
+### 2. Cenários de Falha Testados
+- **Chave de API ausente ou padrão (`.env` não configurado):** A função `configurar_cliente()` intercepta o problema antes da chamada de rede e exibe `[Erro de Configuração]: Chave GEMINI_API_KEY não configurada...`, encerrando o programa com segurança (`sys.exit(1)`).
+- **Modelo indisponível / Erro de API (`404 NOT_FOUND`):** Durante os testes iniciais com `gemini-2.5-flash`, a aplicação capturou a exceção `errors.APIError` sem quebrar o programa, exibindo `[Erro na API do Gemini]: Falha na comunicação...`, o que orientou a atualização para o modelo `gemini-3.5-flash-lite`.
+- **Entrada vazia:** A função `extrair_dados_expedicao()` valida strings vazias ou compostas apenas por espaços, levantando `ValueError` tratado na interface.
+
+## Principais Decisões Técnicas
+- **Escolha do Problema:** Baseado em uma dor real da rotina de expedição industrial, onde mensagens curtas e não padronizadas exigem triagem rápida para evitar atrasos em docas e janelas de entrega.
+- **SDK Oficial (`google-genai`):** Optou-se pelo SDK oficial do Google em vez de frameworks pesados (como LangChain) para manter o código enxuto, transparente e fácil de auditar no nível P0.
+- **Modelo `gemini-3.5-flash-lite`:** Escolhido por oferecer baixa latência, suporte gratuito via Google AI Studio e alta precisão em tarefas de extração estruturada de texto.
+- **Segurança e Isolamento:** Uso de `.venv` para reprodutibilidade de pacotes e `python-dotenv` aliado ao `.gitignore` para impedir o vazamento da chave de API no repositório público.
+
+## Declaração de Uso de Ferramentas de IA
+Durante o desenvolvimento deste projeto, utilizei um assistente de IA (Gemini) como apoio para:
+- Estruturar o plano de entrega e revisar os requisitos do edital;
+- Gerar a estrutura inicial do código Python e refinar o tratamento de exceções da SDK `google-genai`;
+- Revisar a documentação técnica (`README.md`) e o fluxo de versionamento com Git/GitHub.
+
+Todo o código foi executado, testado localmente (incluindo depuração de erro 404 da API e validação de credenciais) e validado por mim antes do envio.
