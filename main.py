@@ -2,11 +2,12 @@ import os
 import sys
 from dotenv import load_dotenv
 from google import genai
-from google.genai import errors
+from google.genai import errors, types
 
 load_dotenv()
 
 def configurar_cliente() -> genai.Client:
+    """Valida a chave de API no ambiente e inicializa o cliente Gemini."""
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key or api_key == "sua_chave_api_do_gemini_aqui":
         raise ValueError(
@@ -16,6 +17,7 @@ def configurar_cliente() -> genai.Client:
     return genai.Client(api_key=api_key)
 
 def extrair_dados_expedicao(cliente: genai.Client, mensagem: str) -> str:
+    """Envia a mensagem ao LLM com parâmetros configurados e extrai dados."""
     if not mensagem or not mensagem.strip():
         raise ValueError("A mensagem de entrada não pode estar vazia.")
 
@@ -32,9 +34,15 @@ def extrair_dados_expedicao(cliente: genai.Client, mensagem: str) -> str:
     \"\"\"{mensagem}\"\"\"
     """
 
+    configuracao = types.GenerateContentConfig(
+        temperature=0.1,
+        max_output_tokens=300,
+    )
+
     resposta = cliente.models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=prompt,
+        config=configuracao,
     )
     return resposta.text
 
