@@ -1,5 +1,6 @@
 # P0 — Primeiro Fluxo com LLM: Extrator de Solicitações de Expedição
-**Vídeo de Demonstração:** [Assistir vídeo de demonstração (Google Drive)](https://drive.google.com/file/d/1rB2E0hZ_en7m9YL6R2ZusO4vj31dOnz6/view?usp=sharing)
+**Vídeo de Demonstração:** [Assistir vídeo de demonstração no YouTube](https://youtu.be/rmIEiS_bHZk)
+
 
 Projeto desenvolvido para a trilha **Sistemas Agentes (SOFTEX / Trends IA)**.
 
